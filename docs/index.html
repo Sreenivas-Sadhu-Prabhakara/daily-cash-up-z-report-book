@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Daily Cash-Up &amp; Z-Report Book · Open MSME</title>
+<meta name="description" content="A free, single-binary day-end close for cafes, restaurants, bars and QSR in India and the Philippines: expected vs counted cash, tender-wise sales against the POS and settlement statements, a variance log, a daily Z-report and a monthly sales book for GST or BIR records.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Daily Cash-Up &amp; Z-Report <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Food &amp; beverage · India and the Philippines</p>
+    <h1>Daily cash-up and Z-report book for cafes and restaurants</h1>
+    <p class="lede">At closing time the owner has a drawer of cash, a UPI or GCash app, a card terminal and two delivery-app dashboards, and no way to say whether they add up. This tool walks the close: expected cash against counted cash, every tender against the POS, a reason for every difference, a Z-report to sign, and a monthly sales book that ties to the tax records.</p>
+    <div class="who">
+      <span class="pill">Cafes, restaurants, bars, QSR</span>
+      <span class="pill reg">CGST Act 2017 ss. 35–36 · CGST Rules r. 46 · NIRC ss. 113, 232, 237</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>It is a guided end-of-day close in five steps, then three books built from the closes.</p>
+    <ol class="steps">
+      <li><strong>POS end-of-day reading.</strong> Z number, first and last invoice number, voids, opening and closing accumulated grand total, gross sales, discounts, returns, and the tax summary by rate.</li>
+      <li><strong>Sales by tender.</strong> What the POS says came in as cash, UPI or GCash/Maya, card, Swiggy/Zomato or GrabFood/foodpanda. Later, when the settlement or aggregator statement arrives, what the statement says.</li>
+      <li><strong>Cash in and out.</strong> Petty expenses paid from the till, cash refunds, drops to the safe or bank, change top-ups.</li>
+      <li><strong>Count the drawer</strong> note by note and coin by coin, and decide the float to keep for tomorrow.</li>
+      <li><strong>Result and sign-off.</strong> Expected cash, counted cash, the variance, and every check that failed. A short or over drawer beyond your tolerance needs a written explanation before the day can be finalised.</li>
+    </ol>
+    <p>A finalised day is locked. Reopening it needs a reason, and the reason is kept in the day's history. That history is what an owner checking for skimming needs: a day that was closed and then changed.</p>
+
+    <h2>The checks it runs</h2>
+    <ul>
+      <li><strong>Tenders tie to net sales.</strong> Gross less discounts less returns must equal the sum of all tenders. If it doesn't, some sale has no tender, and the day cannot be finalised.</li>
+      <li><strong>Drawer variance.</strong> Opening float + cash sales + paid-ins − paid-outs − cash refunds − drops = expected cash, compared with the count.</li>
+      <li><strong>Statement against POS</strong> for every non-cash tender. A difference needs a note, for example "commission deducted at source".</li>
+      <li><strong>Tax rate check.</strong> Each tax line's tax compared with taxable value × rate, within a rounding tolerance you set. Taxable plus tax should equal net sales.</li>
+      <li><strong>Continuity with the day before.</strong> The first invoice should follow yesterday's last, the Z number should go up by one, the opening grand total should equal yesterday's closing, and the opening float should equal what was left in the drawer. A gap in the invoice sequence is reported with the missing numbers.</li>
+      <li><strong>Grand total movement.</strong> Closing less opening grand total should equal the day's gross (or net, as you set) sales. A grand total that goes down blocks the close.</li>
+    </ul>
+
+    <h2>Worked example</h2>
+    <p>An Indian cafe on 1 December. The POS Z-reading shows gross ₹10,500, discount ₹500, so net sales of ₹10,000, all at 5% GST: taxable ₹9,523.81 and tax ₹476.19. Tenders: cash ₹4,000, UPI ₹3,500, card ₹1,500, Swiggy ₹1,000. The float was ₹2,000 and ₹300 was paid out of the till for milk.</p>
+    <pre>Opening float                        ₹2000.00
++ Cash sales                         ₹4000.00
+- Paid out (milk)                     ₹300.00
+EXPECTED IN DRAWER                   ₹5700.00
+COUNTED  6×500 + 5×200 + 6×100 + 10×10
+                                     ₹4700.00
+VARIANCE (short)                    ₹-1000.00
+
+[error] Drawer is short by ₹1000.00 — explain it before closing.
+[error] Swiggy: statement ₹920.00 vs POS ₹1000.00 (difference -₹80.00)
+        — explain it before closing.
+[info]  2 non-cash tender(s) not yet matched to a statement.</pre>
+    <p>The tenders tie to net sales and the GST line checks (5% of ₹9,523.81 is ₹476.19). But the day cannot be finalised until someone explains the ₹1,000 shortage and the ₹80 Swiggy difference. Here the shortage turned out to be a ₹1,000 drop to the safe that nobody entered, so the right fix is to add the drop rather than write a note. The day then balances, and ₹2,700 goes to the bank with ₹2,000 kept as float. Tomorrow's draft opens with a ₹2,000 float, Z 42 and invoice 1081 already filled in.</p>
+
+    <h2>The books it keeps</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Daily Z-report</h3><p>One page per day with sales, the tax summary, tenders, the cash reconciliation, the variance, every warning, and lines for cashier and manager to sign. Prints, or downloads as text.</p></div>
+      <div class="feat"><h3>Monthly sales book</h3><p>One row per finalised day: invoice range, gross, discounts, net, taxable value and tax by rate, and each tender. Drafts and days with no close are listed, never silently left out. Downloads as CSV.</p></div>
+      <div class="feat"><h3>Variance log</h3><p>Every short or over drawer and every statement difference in a date range, with its explanation. Per cashier: days short, total short, largest short. A cashier short on three or more days (your threshold) is flagged.</p></div>
+    </div>
+
+    <h2>Who it's for</h2>
+    <p>Cafes, restaurants, bars and quick-service counters in <strong>India</strong> and the <strong>Philippines</strong> that already run a POS or billing app but close the day on paper or not at all. One data file is one outlet. Run a second data file for a second outlet.</p>
+
+    <h2>The rules it implements</h2>
+    <h3>India: GST records</h3>
+    <p><strong>Section 35 of the Central Goods and Services Tax Act, 2017</strong> requires a registered person to keep a true and correct account of outward supplies and output tax payable. Section 36 requires those accounts to be kept until 72 months after the due date of the annual return for the year. The monthly sales book is that account of outward supplies, at day level, by tax rate. Under <strong>rule 46 of the CGST Rules, 2017</strong> tax invoices carry a consecutive serial number, which is why the tool checks that today's first invoice follows yesterday's last.</p>
+    <h3>Philippines: BIR books and invoices</h3>
+    <p><strong>Section 232 of the National Internal Revenue Code</strong> requires books of accounts to be kept. <strong>Sections 113 and 237</strong> govern VAT invoicing and the issuance of invoices, as amended by the <strong>Ease of Paying Taxes Act (Republic Act No. 11976)</strong>. BIR-registered POS machines print X- and Z-readings that carry the beginning and ending invoice numbers and an accumulated grand total. The tool records those figures and checks they carry over from one day to the next.</p>
+    <h3>Rates are yours to set</h3>
+    <p>The tax classes start as GST 5% / 18% / nil in India and VATable 12% / VAT-exempt / zero-rated in the Philippines. These are starting points, labelled <em>check current rules</em>, and editable. Which rate applies to a restaurant depends on how and where it supplies, and rates change.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/daily-cash-up-z-report-book
+cd daily-cash-up-z-report-book
+go build -o daily-cash-up-z-report-book .
+
+./daily-cash-up-z-report-book                 # India defaults
+./daily-cash-up-z-report-book -market PH      # Philippine defaults for a new book
+./daily-cash-up-z-report-book -addr 127.0.0.1:8137 -data ~/cafe-book.json
+
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you change <code>-addr</code>.</p>
+
+    <h2>What it stores</h2>
+    <p>Everything is in one JSON file at the path given by <code>-data</code>. Amounts are stored as exact decimal strings and calculated in whole paise or centavos, never in floating point. The file is written with owner-only permissions and atomically, so an interrupted save cannot corrupt it. The tool makes <strong>no outbound network call of any kind</strong>. It does not connect to your POS, your bank, a payment app, an aggregator, the GST portal or the BIR. You type the figures in.</p>
+
+    <div class="note">
+      <p>This is a record-keeping aid, not accounting or tax advice. It does not file returns, issue invoices, or replace the books your accountant keeps. It does not compute SC/PWD discounts (see the <a href="https://sreenivas-sadhu-prabhakara.github.io/bir-receipt-sc-pwd-discount-engine/">BIR receipt SC/PWD discount engine</a>), split GST into CGST/SGST/IGST, or handle tips and service-charge distribution. Confirm rates and record-keeping duties with your accountant, the GST portal or your Revenue District Office.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Daily Cash-Up &amp; Z-Report Book · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Daily Cash-Up &amp; Z-Report <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your book is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Food &amp; beverage · India and the Philippines</p>
+    <h1>Close the day: count the drawer, tie the tenders, print the Z</h1>
+    <p class="lede">Expected cash against counted cash, every tender against the POS total and the settlement statement, a reason for every difference, and a monthly sales book built only from finalised days.</p>
+    <div class="who">
+      <span class="pill">Cafes, restaurants, bars, QSR</span>
+      <span class="pill reg">CGST Act s. 35 · NIRC s. 232</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="close" aria-pressed="true">Close the day</button>
+    <button type="button" data-tab="days" aria-pressed="false">All days</button>
+    <button type="button" data-tab="z" aria-pressed="false">Z-report</button>
+    <button type="button" data-tab="month" aria-pressed="false">Monthly sales book</button>
+    <button type="button" data-tab="var" aria-pressed="false">Variance log</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── close the day ───────── -->
+  <div class="panel" id="panel-close">
+    <div class="dayline">
+      <div class="field">
+        <label for="day">Business day</label>
+        <div class="inp"><input type="date" id="day"></div>
+      </div>
+      <div class="daystate" id="day-state"></div>
+    </div>
+
+    <section class="card step-card">
+      <h2><span class="n">1</span> POS end-of-day reading</h2>
+      <p class="hint">Copy these from the Z-reading your POS prints when you close it. Leave invoice and grand-total fields blank if your POS does not show them.</p>
+      <div class="grid4">
+        <div class="field"><label for="f-zNumber">Z no.</label><input type="text" inputmode="numeric" id="f-zNumber" data-int="zNumber"></div>
+        <div class="field"><label for="f-firstInvoice">First invoice no.</label><input type="text" inputmode="numeric" id="f-firstInvoice" data-int="firstInvoice"></div>
+        <div class="field"><label for="f-lastInvoice">Last invoice no.</label><input type="text" inputmode="numeric" id="f-lastInvoice" data-int="lastInvoice"></div>
+        <div class="field"><label for="f-voidCount">Voids <span class="hint">count</span></label><input type="text" inputmode="numeric" id="f-voidCount" data-int="voidCount"></div>
+        <div class="field"><label for="f-voidAmount">Void amount</label><input type="text" inputmode="decimal" id="f-voidAmount" data-money="voidAmount"></div>
+        <div class="field"><label for="f-openingGrandTotal">Opening grand total</label><input type="text" inputmode="decimal" id="f-openingGrandTotal" data-money="openingGrandTotal"></div>
+        <div class="field"><label for="f-closingGrandTotal">Closing grand total</label><input type="text" inputmode="decimal" id="f-closingGrandTotal" data-money="closingGrandTotal"></div>
+      </div>
+      <div class="grid4">
+        <div class="field"><label for="f-grossSales">Gross sales <span class="hint">incl. tax</span></label><input type="text" inputmode="decimal" id="f-grossSales" data-money="grossSales"></div>
+        <div class="field"><label for="f-discounts">Discounts</label><input type="text" inputmode="decimal" id="f-discounts" data-money="discounts"></div>
+        <div class="field"><label for="f-returns">Returns / refunds</label><input type="text" inputmode="decimal" id="f-returns" data-money="returns"></div>
+        <div class="field"><span class="lbl">Net sales</span><div class="readout" id="o-net"></div></div>
+      </div>
+      <h3 class="sub">Tax summary</h3>
+      <div class="tablewrap">
+        <table class="breakdown entry">
+          <thead><tr><th>Class</th><th class="num">Taxable value</th><th class="num">Tax</th><th class="num">Rate check</th></tr></thead>
+          <tbody id="tax-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card step-card">
+      <h2><span class="n">2</span> Sales by tender</h2>
+      <p class="hint">The POS split of today's sales. Add the settlement or aggregator figure when the statement arrives — the day can be finalised before that and the figure added later.</p>
+      <div class="tablewrap">
+        <table class="breakdown entry">
+          <thead><tr><th>Tender</th><th class="num">POS</th><th class="num">Statement</th><th class="num">Difference</th><th>Note</th></tr></thead>
+          <tbody id="tender-rows"></tbody>
+          <tfoot><tr class="total"><td>Total</td><td class="num" id="o-tender-total"></td><td colspan="3" id="o-tender-tie"></td></tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="card step-card">
+      <h2><span class="n">3</span> Cash in and out of the drawer</h2>
+      <p class="hint">Petty expenses paid from the till, cash refunds, cash lifted to the safe or bank during the day, and change top-ups.</p>
+      <div id="move-rows"></div>
+      <div class="btnrow"><button type="button" class="btn ghost" id="add-move">Add a movement</button></div>
+    </section>
+
+    <section class="card step-card">
+      <h2><span class="n">4</span> Count the drawer</h2>
+      <div class="row2">
+        <div class="field"><label for="f-openingFloat">Opening float</label><input type="text" inputmode="decimal" id="f-openingFloat" data-money="openingFloat"></div>
+        <div class="field"><label for="f-loose">Loose cash <span class="hint">coins counted as a lump</span></label><input type="text" inputmode="decimal" id="f-loose" data-money="loose"></div>
+      </div>
+      <div class="tablewrap">
+        <table class="breakdown entry denoms">
+          <thead><tr><th>Note / coin</th><th class="num">Count</th><th class="num">Amount</th></tr></thead>
+          <tbody id="denom-rows"></tbody>
+        </table>
+      </div>
+      <label class="check"><input type="checkbox" id="f-counted"> The drawer has been counted</label>
+      <div class="row2">
+        <div class="field"><label for="f-floatKept">Float kept for tomorrow</label><input type="text" inputmode="decimal" id="f-floatKept" data-money="floatKept"></div>
+        <div class="field"><span class="lbl">To deposit</span><div class="readout" id="o-deposit"></div></div>
+      </div>
+    </section>
+
+    <section class="card step-card">
+      <h2><span class="n">5</span> Result and sign-off</h2>
+      <div class="result-primary" id="result">
+        <div class="k">Drawer variance</div>
+        <div class="v" id="o-variance"></div>
+        <div class="sub" id="o-variance-sub"></div>
+      </div>
+      <table class="breakdown" id="cash-table"><tbody></tbody></table>
+      <ul class="checks" id="checks"></ul>
+      <div class="field">
+        <label for="f-varianceNote">Variance explanation <span class="hint">required when the drawer is short or over beyond tolerance</span></label>
+        <input type="text" id="f-varianceNote" data-text="varianceNote" maxlength="300">
+      </div>
+      <div class="row2">
+        <div class="field"><label for="f-cashier">Cashier</label><input type="text" id="f-cashier" data-text="cashier" maxlength="80"></div>
+        <div class="field"><label for="f-manager">Manager</label><input type="text" id="f-manager" data-text="manager" maxlength="80"></div>
+      </div>
+      <div class="btnrow">
+        <button type="button" class="btn primary" id="finalise">Finalise the day</button>
+        <button type="button" class="btn ghost" id="reopen" hidden>Reopen…</button>
+        <button type="button" class="btn ghost" id="show-z">View Z-report</button>
+        <button type="button" class="btn ghost danger" id="delete" hidden>Delete draft</button>
+      </div>
+      <details class="history"><summary>History</summary><ul id="history"></ul></details>
+    </section>
+  </div>
+
+  <!-- ───────── all days ───────── -->
+  <section class="card panel" id="panel-days" hidden>
+    <h2>Every day in the book</h2>
+    <div class="tablewrap">
+      <table class="breakdown">
+        <thead><tr><th>Date</th><th>Status</th><th>Cashier</th><th class="num">Net sales</th><th class="num">Variance</th><th>Checks</th><th></th></tr></thead>
+        <tbody id="days-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ───────── z-report ───────── -->
+  <section class="card panel" id="panel-z" hidden>
+    <div class="dayline noprint">
+      <div class="field"><label for="z-day">Day</label><div class="inp"><input type="date" id="z-day"></div></div>
+      <div class="btnrow">
+        <button type="button" class="btn ghost" id="z-print">Print</button>
+        <a class="btn ghost" id="z-txt" href="#">Download .txt</a>
+      </div>
+    </div>
+    <pre class="zslip" id="z-text"></pre>
+  </section>
+
+  <!-- ───────── monthly sales book ───────── -->
+  <section class="card panel" id="panel-month" hidden>
+    <h2>Monthly sales book</h2>
+    <p class="hint">Finalised days only. Drafts and days with no close are listed below the table so nothing is silently left out.</p>
+    <div class="dayline noprint">
+      <div class="field"><label for="m-month">Month</label><div class="inp"><input type="text" id="m-month" placeholder="YYYY-MM" pattern="\d{4}-\d{2}"></div></div>
+      <div class="btnrow">
+        <a class="btn ghost" id="m-csv" href="#">Download CSV</a>
+        <button type="button" class="btn ghost" id="m-print">Print</button>
+      </div>
+    </div>
+    <div class="tablewrap"><table class="breakdown book" id="m-table"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+    <div id="m-notes"></div>
+  </section>
+
+  <!-- ───────── variance log ───────── -->
+  <section class="card panel" id="panel-var" hidden>
+    <h2>Variance log</h2>
+    <div class="grid4 noprint">
+      <div class="field"><label for="v-from">From</label><div class="inp"><input type="date" id="v-from"></div></div>
+      <div class="field"><label for="v-to">To</label><div class="inp"><input type="date" id="v-to"></div></div>
+      <div class="field"><label for="v-threshold">Flag after <span class="hint">short days</span></label><input type="text" inputmode="numeric" id="v-threshold" value="3"></div>
+    </div>
+    <div class="counts" id="v-counts"></div>
+    <h3 class="sub">By cashier</h3>
+    <div class="tablewrap"><table class="breakdown">
+      <thead><tr><th>Cashier</th><th class="num">Days</th><th class="num">Short</th><th class="num">Over</th><th class="num">Total short</th><th class="num">Total over</th><th class="num">Largest short</th><th class="num">Net</th></tr></thead>
+      <tbody id="v-cashiers"></tbody>
+    </table></div>
+    <h3 class="sub">Every difference</h3>
+    <div class="tablewrap"><table class="breakdown">
+      <thead><tr><th>Date</th><th>Cashier</th><th>Where</th><th class="num">Amount</th><th>Explanation</th><th>Day</th></tr></thead>
+      <tbody id="v-entries"></tbody>
+    </table></div>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Settings</h2>
+    <p class="hint">Data file: <code id="data-file-full"></code></p>
+    <div class="row2">
+      <div class="field"><label for="s-business">Business name</label><input type="text" id="s-business" maxlength="120"></div>
+      <div class="field"><label for="s-taxId">GSTIN / TIN</label><input type="text" id="s-taxId" maxlength="40"></div>
+    </div>
+    <div class="field"><label for="s-address">Address</label><input type="text" id="s-address" maxlength="200"></div>
+    <div class="grid4">
+      <div class="field"><label for="s-market">Market</label><select id="s-market"><option value="IN">India (₹)</option><option value="PH">Philippines (₱)</option></select></div>
+      <div class="field"><label for="s-cashTolerance">Cash tolerance</label><input type="text" inputmode="decimal" id="s-cashTolerance"></div>
+      <div class="field"><label for="s-taxTolerance">Tax rounding tolerance</label><input type="text" inputmode="decimal" id="s-taxTolerance"></div>
+      <div class="field"><label for="s-defaultFloat">Default float</label><input type="text" inputmode="decimal" id="s-defaultFloat"></div>
+    </div>
+    <div class="field"><label for="s-gtBasis">The POS grand total moves by</label>
+      <select id="s-gtBasis"><option value="gross">gross sales</option><option value="net">net sales</option></select></div>
+
+    <h3 class="sub">Tenders</h3>
+    <div class="tablewrap"><table class="breakdown entry"><thead><tr><th>Code</th><th>Label</th><th>Kind</th><th></th></tr></thead><tbody id="s-tenders"></tbody></table></div>
+    <div class="btnrow"><button type="button" class="btn ghost" id="s-add-tender">Add a tender</button></div>
+
+    <h3 class="sub">Tax classes <span class="basis convention">check current rules</span></h3>
+    <p class="hint">Rates are starting points. Set them to what applies to your supplies today.</p>
+    <div class="tablewrap"><table class="breakdown entry"><thead><tr><th>Code</th><th>Label</th><th class="num">Rate %</th><th></th></tr></thead><tbody id="s-taxes"></tbody></table></div>
+    <div class="btnrow"><button type="button" class="btn ghost" id="s-add-tax">Add a tax class</button></div>
+
+    <h3 class="sub">Notes and coins counted</h3>
+    <div class="field"><label for="s-denoms">Values, comma separated</label><input type="text" id="s-denoms"></div>
+
+    <div class="btnrow">
+      <button type="button" class="btn primary" id="s-save">Save settings</button>
+      <button type="button" class="btn ghost" id="s-defaults">Load market defaults</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your book stays on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

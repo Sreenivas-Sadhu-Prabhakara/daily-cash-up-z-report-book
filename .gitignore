@@ -1,0 +1,16 @@
+# the built binary
+/daily-cash-up-z-report-book
+/daily-cash-up-z-report-book.exe
+
+# the book: a business's takings, never commit it
+*-data.json
+*-data.json.tmp-*
+sales-book-*.csv
+z-report-*.txt
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
